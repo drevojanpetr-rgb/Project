@@ -1,16 +1,29 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Rigidbody2D rb;
+    private PlayerData playerData;
+
     void Start()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
+        playerData = PlayerData.Instance;
     }
 
-    // Update is called once per frame
+
     void Update()
     {
         
     }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            playerData.grounded = true;
+        }
+    }
+
 }
