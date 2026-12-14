@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerData playerData;
     private int groundContacts = 0;
+    private float lastGroundTouch = 0;
 
     void Start()
     {
@@ -27,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
         bool holdingLeft = Keyboard.current[playerData.keybindData.left].isPressed;
         bool pressedJump = Keyboard.current[playerData.keybindData.up].wasPressedThisFrame;
 
-        // 1. Horizontal Movement
+
         float currentSpeed = playerData.grounded ? groundSpeed : airSpeed;
 
         if (holdingRight && !holdingLeft)
@@ -64,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.CompareTag("Ground"))
         {
+            
             groundContacts--;
             if (groundContacts <= 0)
             {
