@@ -1,5 +1,4 @@
 using UnityEngine;
-[RequireComponent(typeof(Rigidbody))]
 public class PlayerManager : MonoBehaviour
 {
     enum State

@@ -1,36 +1,29 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class Keybinds
+[System.Serializable]
+public class KeybindData
 {
-
-    public KeyCode up = KeyCode.Space;
-    public KeyCode right = KeyCode.D;
-    public KeyCode left = KeyCode.A;
-
+    public Key up = Key.Space;
+    public Key right = Key.D;
+    public Key left = Key.A;
 }
-
 
 public class PlayerData : MonoBehaviour
 {
     public static PlayerData Instance { get; private set; }
-    public bool grounded = true;
-    void Start()
+    public KeybindData keybindData = new KeybindData();
+    public bool grounded = false;
+
+    void Awake()
     {
-        // 1. Check if an instance already exists (e.g., if you return to Main Menu later)
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject); // Destroy the duplicate
+            Destroy(gameObject);
             return;
         }
 
-        // 2. Set this as the main instance and keep it alive across scenes
         Instance = this;
         DontDestroyOnLoad(gameObject);
-    }
-
-    
-    void Update()
-    {
-        
     }
 }
