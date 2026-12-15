@@ -1,50 +1,50 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class Portal : MonoBehaviour
 {
-    [SerializeField]public GameObject[] spawnPoints = new GameObject[2];
-    [SerializeField]public Camera[] cameras = new Camera[2];
     public float enterDuration = 3f;
-    private float lastTouch = Time.time;
-    private bool isInPortal = false;
-    void Start()
-    {
-        
-    }
 
-
-    void Update()
-    {
-        
-    }
+    private float enterTime;
+    private bool isPlayerInside = false;
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (!other.CompareTag("Player")) return;
+        if (PlayerData.Instance != null && PlayerData.Instance.portalCooldown > 0f) return;
+
+        isPlayerInside = true;
+        enterTime = Time.time;
+
+        if (PlayerData.Instance != null)
         {
-            isInPortal = true;
-            lastTouch = Time.time;
+            PlayerData.Instance.isInPortal = true;
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (!isPlayerInside || !other.CompareTag("Player")) return;
+
+        if (Time.time - enterTime >= enterDuration)
+        {
+            isPlayerInside = false;
+
+            if (PortalManager.Instance != null)
+            {
+                PortalManager.Instance.TeleportPlayer(other.gameObject);
+            }
         }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player"))
+        if (!other.CompareTag("Player")) return;
+
+        isPlayerInside = false;
+
+        if (PlayerData.Instance != null)
         {
-            isInPortal = false;
+            PlayerData.Instance.isInPortal = false;
         }
     }
-    void OnTriggerStay2D(Collider2D other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            if (Time.time - lastTouch > enterDuration)
-            {
-                isInPortal = false;
-
-            }
-        }
-    }
-
 }
