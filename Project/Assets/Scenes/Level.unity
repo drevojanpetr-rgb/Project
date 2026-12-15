@@ -3417,8 +3417,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   groundSpeed: 5
-  airSpeed: 3
-  jumpForce: 8
+  airSpeed: 4
+  jumpForce: 6
 --- !u!50 &2086993603
 Rigidbody2D:
   serializedVersion: 5
